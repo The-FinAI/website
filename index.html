@@ -431,7 +431,7 @@ $$('.lcard').forEach(el => io.observe(el));
 $('#chList').innerHTML = chapters.map((c, i) => `<div class="chapter" style="--rc:${c.c}" data-i="${i}" tabindex="0">
   <div class="avs">${photo(...c.chair, `title="${c.chair[0]} · Chair"`)}${photo(...c.sec, `title="${c.sec[0]} · Secretary"`)}<span class="you" title="This seat could be yours">+</span></div>
   <div><div class="ch-name">${c.name}</div><div class="ch-leads">Chair · ${c.chair[0]} &nbsp;·&nbsp; Secretary · ${c.sec[0]}</div><div class="ch-time"></div></div>
-  <a class="ch-join join" href="${FORM}" target="_blank" rel="noreferrer">Join ${c.k} <span class="arrow">→</span></a></div>`).join('');
+  <a class="ch-join join" href="${FORM}?chapter=${c.k}" target="_blank" rel="noreferrer">Join ${c.k} <span class="arrow">→</span></a></div>`).join('');
 const chEls = $$('.chapter');
 chEls.forEach((el, i) => {
   el.addEventListener('pointerenter', () => chEls.forEach(x => x.classList.toggle('on', x === el)));
